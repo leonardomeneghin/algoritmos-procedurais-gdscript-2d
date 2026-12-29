@@ -16,7 +16,7 @@ var cave_level : float :
 		_cave_level = value
 
 var _seed : int
-var seed : int :
+var global_seed : int :
 	get: return _seed
 	set(value):
 		_seed = value
@@ -24,6 +24,7 @@ var seed : int :
 var _fast_noise : FastNoiseLite
 
 func _init(p_noise_scale : float, p_cave_level, p_seed : int) -> void:
+	global_seed = p_seed
 	noise_scale = p_noise_scale
 	cave_level = p_cave_level
 	setup_fast_noise_lite(p_seed)
@@ -44,7 +45,7 @@ func fast_fbm(x:float, y:float) -> float:
 	return (_fast_noise.get_noise_2d(x, y) + 1.0) * 0.5
 
 # Ruido de valor: sorteia valores em cantos de uma malha e faz mistura suave entre eles
-static func value_noise(x:float, y:float, p_seed : int) -> float:
+func value_noise(x:float, y:float, p_seed : int = global_seed) -> float:
 	var x0 := floori(x) #canto da malha a esquerda
 	var y0 := floori(y) #canto da malha a direita
 	var tx := WorldGenUtils.smooth_fade(x - x0) # o quao perto do canto seguinte em x
@@ -59,7 +60,7 @@ static func value_noise(x:float, y:float, p_seed : int) -> float:
 	return all_mixed
 
 # fBm: soma varias camadas de ruido, cada uma o dobro de detalhe e metade da forca.
-func fbm(x: float, y:float, octaves:int, p_seed : int) -> float:
+func fbm(x: float, y:float, octaves:int, p_seed : int = global_seed) -> float:
 	var total:= 0.0
 	var amplitude:= 1.0
 	var frequency:= 1.0
@@ -71,7 +72,7 @@ func fbm(x: float, y:float, octaves:int, p_seed : int) -> float:
 		frequency *= 2.0
 	return total / max_total
 
-func noise_fill(grid : TileGrid, p_seed : int) -> TileGrid:
+func noise_fill(grid : TileGrid, p_seed : int = global_seed) -> TileGrid:
 	var width : int = grid.grid.size()
 	var height : int = grid.grid[0].size()
 	var noised_grid := grid.grid

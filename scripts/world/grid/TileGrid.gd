@@ -10,7 +10,6 @@ const SKY_COLOR := Color(0.45, 0.7, 0.95)
 var width : int #columns in map
 var height : int #lines in map
 var global_seed : int
-var surface := PackedInt32Array() # Aqui eh a linha onde o chao inicia, na coluna x
 var _grid : Array[Array]
 var grid : Array[Array] :
 	get:
@@ -20,12 +19,28 @@ var grid : Array[Array] :
 			push_error("grid is null inside TileGrid:", get_class() )
 		_grid = value
 
-func _init(w : int, h:int, gs : int, fill_with := Tile.STONE) -> void:
+func _init(w : int, h:int, gs : int) -> void:
 	width = w
 	height = h
 	global_seed = gs
-	_generate_grid(fill_with)
+	
+	 #Largura do mundo
 
+var _surface_line : PackedInt32Array # Aqui eh a linha onde o chao inicia, na coluna x
+var surface_line : PackedInt32Array :
+	get:
+		return _surface_line
+	set(value):
+		_surface_line = value
+
+func generate_grid(fill_with : int ) -> void:
+	grid.clear()
+	for x in width:
+		var column : Array = []
+		for y in height:
+			column.append(fill_with) # each column created will be filled 
+		grid.append(column) # then we append our column to the grid
+	random_fill(0.45) # usa um valor numerico para decidir o % de chance de sair pedra
 # Is the cell INSIDE our map?
 # returns true or false
 func _in_bounds(x: int, y:int) -> bool:
@@ -52,12 +67,5 @@ func get_tile(x : int, y : int) -> int:
 func is_solid(x: int, y: int) -> bool:
 	return get_tile(x, y) != Tile.AIR
 
-func _generate_grid(fill_with : int ) -> void:
-	grid.clear()
-	for x in width:
-		var column : Array = []
-		for y in height:
-			column.append(fill_with) # each column created will be filled 
-		grid.append(column) # then we append our column to the grid
-	random_fill(0.45) # usa um valor numerico para decidir o % de chance de sair pedra
-	
+func resize_surface_width() -> void:
+	surface_line.resize(width)
