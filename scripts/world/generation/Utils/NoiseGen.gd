@@ -79,9 +79,9 @@ func noise_fill(grid : TileGrid, p_seed : int = global_seed) -> TileGrid:
 	for x in width:
 		for y in height:
 			var n:=fast_fbm( x * noise_scale, y * noise_scale) #fast_fbm nao usa a seednem cave_Level no parametro da funcao, mas na inicializacao
-			if grid.is_border(x, y) or n >= cave_level: # Quanto maior o numero cave_level, menos ar existe no mapa
+			if n <= cave_level:
+				noised_grid[x][y] = TileGrid.Tile.AIR
+			if grid.is_border(x, y): # Quanto maior o numero cave_level, menos ar existe no mapa
 				noised_grid[x][y] = TileGrid.Tile.STONE
-			else:
-				noised_grid
 	grid.grid = noised_grid
 	return grid

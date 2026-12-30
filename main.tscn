@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b13eis3qwja3g"]
 
-[ext_resource type="Script" uid="uid://5maii2u51vhx" path="res://scripts/world/generation/ProceduralGenerator.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://5maii2u51vhx" path="res://scripts/world/generation/Orchestrator.gd" id="1_ig7tw"]
 
 [node name="main" type="Node2D" unique_id=1192714367]
 

@@ -1,9 +1,10 @@
 class_name TileGrid extends RefCounted
-enum Tile{AIR, STONE, DIRT} # holds the type, 0 for air, 1 for STONE
+enum Tile{AIR, STONE, DIRT, SAND} # holds the type, 0 for air, 1 for STONE
 const TILE_COLORS = {
 	Tile.AIR : Color(0.08, 0.08, 1),
 	Tile.STONE: Color(0.5, 0.5, 0.55),
 	Tile.DIRT: Color(0.45, 0.3, 0.18),
+	Tile.SAND: Color(0.894, 0.678, 0.057, 1.0)
 }
 const SKY_COLOR := Color(0.45, 0.7, 0.95)
 
